@@ -59,21 +59,39 @@ enableRobotsTXT = true
   url = '/topics/'
   weight = 3
 [[menu.main]]
+  identifier = 'workbench'
+  name = 'Workbench'
+  weight = 4
+[[menu.main]]
+  name = 'ChromaSigma'
+  url = 'https://chromasigma.martinphysics.club/?utm_source=martinhung'
+  parent = 'workbench'
+  weight = 1
+  [menu.main.params]
+    badge = 'New'
+    badgeVariant = 'new'
+[[menu.main]]
   name = 'LightDraw'
   url = 'https://lightdraw.martinphysics.club/?utm_source=martinhung'
-  weight = 4
+  parent = 'workbench'
+  weight = 2
 [[menu.main]]
   name = 'ChromaticityDotNet'
   url = 'https://chromaticitydotnet.martinphysics.club/?utm_source=martinhung'
-  weight = 5
+  parent = 'workbench'
+  weight = 3
+  [menu.main.params]
+    badge = 'Legacy'
+    badgeVariant = 'legacy'
 [[menu.main]]
   name = 'EdiTools'
   url = 'https://tools.edi.wang/?utm_source=martinhung'
-  weight = 6
+  parent = 'workbench'
+  weight = 4
 [[menu.main]]
   name = 'RSS'
   url = '/index.xml'
-  weight = 7
+  weight = 5
 
 [markup.highlight]
   noClasses = false

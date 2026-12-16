@@ -87,6 +87,45 @@
         {{- $currentPage := . }}
         <ul id="menu" class="menu">
             {{- range site.Menus.main }}
+            {{- if .HasChildren }}
+            <li class="menu-dropdown">
+                <button type="button" class="menu-dropdown-toggle" aria-expanded="false" aria-haspopup="true">
+                    <span>{{- .Pre }}{{- .Name -}}{{ .Post -}}</span>
+                    <svg class="menu-dropdown-chevron" fill="none" stroke="currentColor" stroke-linecap="round"
+                        stroke-linejoin="round" stroke-width="2.2" viewBox="0 0 24 24" height="12" width="12"
+                        aria-hidden="true">
+                        <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                </button>
+                <ul class="menu-dropdown-list">
+                    {{- range .Children }}
+                    {{- $child_external := (findRE "://" .URL) }}
+                    {{- $badge := .Params.badge }}
+                    {{- $badge_variant := .Params.badgeVariant }}
+                    <li>
+                        <a href="{{ .URL | absLangURL }}" title="{{ .Title | default .Name }}"
+                        {{- if $child_external }} target="_blank" rel="noopener noreferrer"{{- end }}>
+                            <span class="menu-dropdown-item-main">
+                                <span class="menu-dropdown-item-name">{{- .Pre }}{{- .Name -}}{{ .Post -}}</span>
+                                {{- if $badge }}
+                                <span class="menu-badge{{ if $badge_variant }} menu-badge--{{ $badge_variant }}{{ end }}">{{ $badge }}</span>
+                                {{- end }}
+                            </span>
+                            {{- if $child_external }}
+                            <svg class="menu-dropdown-ext" fill="none" shape-rendering="geometricPrecision"
+                                stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
+                                viewBox="0 0 24 24" height="12" width="12" aria-hidden="true">
+                                <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"></path>
+                                <path d="M15 3h6v6"></path>
+                                <path d="M10 14L21 3"></path>
+                            </svg>
+                            {{- end }}
+                        </a>
+                    </li>
+                    {{- end }}
+                </ul>
+            </li>
+            {{- else }}
             {{- $menu_item_url := (cond (strings.HasSuffix .URL "/") .URL (printf "%s/" .URL) ) | absLangURL }}
             {{- $page_url:= $currentPage.Permalink | absLangURL }}
             {{- $is_search := eq (site.GetPage .KeyName).Layout `search` }}
@@ -109,6 +148,7 @@
                     {{- end }}
                 </a>
             </li>
+            {{- end }}
             {{- end }}
         </ul>
     </nav>

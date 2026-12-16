@@ -2,10 +2,21 @@
   "version": "2.0.0",
   "tasks": [
     {
-      "label": "Hugo: 本地预览 (macOS/Linux)",
+      "label": "Hugo: 本地预览",
       "type": "process",
       "command": "bash",
       "args": ["${workspaceFolder}/scripts/local.sh", "serve"],
+      "windows": {
+        "command": "powershell.exe",
+        "args": [
+          "-NoProfile",
+          "-ExecutionPolicy",
+          "Bypass",
+          "-File",
+          "${workspaceFolder}/scripts/local.ps1",
+          "serve"
+        ]
+      },
       "options": { "cwd": "${workspaceFolder}" },
       "isBackground": true,
       "problemMatcher": {
@@ -17,22 +28,6 @@
           "endsPattern": "Web Server is available at"
         }
       },
-      "presentation": { "reveal": "always", "panel": "dedicated" }
-    },
-    {
-      "label": "Hugo: 本地预览",
-      "type": "process",
-      "command": "powershell.exe",
-      "args": [
-        "-NoProfile",
-        "-ExecutionPolicy",
-        "Bypass",
-        "-File",
-        "${workspaceFolder}/scripts/local.ps1",
-        "serve"
-      ],
-      "options": { "cwd": "${workspaceFolder}" },
-      "problemMatcher": [],
       "presentation": { "reveal": "always", "panel": "dedicated" }
     },
     {

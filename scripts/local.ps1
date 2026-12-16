@@ -44,8 +44,8 @@ if (-not $hugo) {
 if (-not (Test-Path $hugo)) { throw "Hugo executable not found: $hugo" }
 
 if ($Mode -eq 'serve') {
-    Write-Host 'Preview: http://localhost:1313/ (Ctrl+C to stop)'
-    & $hugo server --buildDrafts
+    Write-Host 'Preview: http://127.0.0.1:1313/ (Ctrl+C to stop)'
+    & $hugo server --buildDrafts --bind 127.0.0.1 --port 1313
     exit $LASTEXITCODE
 }
 

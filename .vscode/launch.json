@@ -7,7 +7,7 @@
       "request": "launch",
       "url": "http://127.0.0.1:1313/",
       "webRoot": "${workspaceFolder}",
-      "preLaunchTask": "Hugo: 本地预览 (macOS/Linux)"
+      "preLaunchTask": "Hugo: 本地预览"
     }
   ]
 }
