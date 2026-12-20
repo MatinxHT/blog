@@ -25,7 +25,9 @@
                target="_blank"
                rel="noopener noreferrer me"
                title="{{ $label }}">
-                {{ partial "svg.html" . }}
+                {{- $icon := trim (partial "svg.html" .) " \n\r\t" }}
+                {{- $icon = replaceRE `^<svg\b` `<svg width="15" height="15" aria-hidden="true"` $icon }}
+                {{ $icon | safeHTML }}
                 <span>{{ $label }}</span>
             </a>
             {{- end }}

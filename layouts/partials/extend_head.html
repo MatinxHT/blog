@@ -1,15 +1,19 @@
-<link rel="stylesheet" href="{{ "css/custom.css" | relURL }}">
-<script defer src="{{ "js/nav-dropdown.js" | relURL }}"></script>
-{{ if and .IsPage (.HasShortcode "math") }}
+{{- $navDropdown := resources.Get "js/nav-dropdown.js" | resources.Minify | fingerprint }}
+<script defer crossorigin="anonymous" src="{{ $navDropdown.RelPermalink }}" integrity="{{ $navDropdown.Data.Integrity }}"></script>
+{{- if and .IsPage (.HasShortcode "math") }}
+{{- $math := resources.Get "js/math.js" | resources.Minify | fingerprint }}
 <link rel="stylesheet" href="{{ "vendor/katex/katex.min.css" | relURL }}">
 <script defer src="{{ "vendor/katex/katex.min.js" | relURL }}"></script>
-<script defer src="{{ "js/math.js" | relURL }}"></script>
-{{ end }}
-{{ if and .IsPage (in site.Params.mainSections .Type) }}
-<script defer src="{{ "js/post-enhance.js" | relURL }}"></script>
-{{ end }}
-{{ if .IsHome }}
-<script defer src="{{ "js/legacy-redirects.js" | relURL }}"></script>
+<script defer crossorigin="anonymous" src="{{ $math.RelPermalink }}" integrity="{{ $math.Data.Integrity }}"></script>
+{{- end }}
+{{- if and .IsPage (in site.Params.mainSections .Type) }}
+{{- $postEnhance := resources.Get "js/post-enhance.js" | resources.Minify | fingerprint }}
+<script defer crossorigin="anonymous" src="{{ $postEnhance.RelPermalink }}" integrity="{{ $postEnhance.Data.Integrity }}"></script>
+{{- end }}
+{{- if .IsHome }}
+{{- $legacyRedirects := resources.Get "js/legacy-redirects.js" | resources.Minify | fingerprint }}
+{{- $gravatarHovercard := resources.Get "js/gravatar-hovercard.js" | resources.Minify | fingerprint }}
+<script defer crossorigin="anonymous" src="{{ $legacyRedirects.RelPermalink }}" integrity="{{ $legacyRedirects.Data.Integrity }}"></script>
 <script defer src="https://secure.gravatar.com/js/gprofiles.js"></script>
-<script defer src="{{ "js/gravatar-hovercard.js" | relURL }}"></script>
-{{ end }}
+<script defer crossorigin="anonymous" src="{{ $gravatarHovercard.RelPermalink }}" integrity="{{ $gravatarHovercard.Data.Integrity }}"></script>
+{{- end }}
