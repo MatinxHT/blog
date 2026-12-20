@@ -1,5 +1,5 @@
 baseURL = 'https://martinphysics.club/'
-title = 'Martin‘s Physics Club'
+title = 'Martin’s Physics Club'
 copyright = '© 2020-2026 [martinphysics.club](/)'
 theme = 'PaperMod'
 defaultContentLanguage = 'en'
@@ -7,6 +7,15 @@ locale = 'en-US'
 timeZone = 'Asia/Shanghai'
 hasCJKLanguage = true
 enableRobotsTXT = true
+
+[outputFormats.llms]
+  mediaType = 'text/plain'
+  baseName = 'llms'
+  isPlainText = true
+  notAlternative = true
+
+[outputs]
+  home = ['HTML', 'RSS', 'JSON', 'llms']
 
 # Manuscripts are edited separately and never enter the generated site.
 [[module.mounts]]
@@ -16,7 +25,10 @@ enableRobotsTXT = true
 
 [params]
   env = 'production'
-  description = 'Physics, programming, and exploration'
+  author = 'Martin Hung'
+  description = 'Martin’s Physics Club — notes on quantum mechanics, optics, .NET/WPF & Avalonia development, LightDraw simulations, and home lab operations.'
+  keywords = ['Physics', 'Quantum Mechanics', 'Optics', '.NET', 'WPF', 'Avalonia', 'LightDraw', 'OPNsense', 'Martin Hung']
+  images = ['images/avatar.jpg']
   defaultTheme = 'auto'
   disableThemeToggle = false
   comments = true
@@ -27,23 +39,43 @@ enableRobotsTXT = true
   ShowCodeCopyButtons = true
   ShowToc = true
   ShowRssButtonInSectionTermList = true
+  ShowFullTextinRSS = true
   ShowPageNums = true
   disableSpecial1stPost = true
   mainSections = ['post']
   DateFormat = '2006-01-02'
 
+  [params.fuseOpts]
+    isCaseSensitive = false
+    shouldSort = true
+    location = 0
+    distance = 1000
+    threshold = 0.35
+    minMatchCharLength = 1
+    ignoreLocation = true
+    keys = ['title', 'permalink', 'summary', 'content']
+
   [params.profileMode]
     enabled = false
 
   [params.homeInfoParams]
-    Title = 'Martin‘s Physics Club'
+    Title = 'Martin’s Physics Club'
     Content = 'Physics, programming, and exploration'
+
+  [[params.socialIcons]]
+    name = 'linkedin'
+    title = 'LinkedIn'
+    url = 'https://www.linkedin.com/in/martin-hung-46b2541b2/'
+  [[params.socialIcons]]
+    name = 'github'
+    title = 'GitHub'
+    url = 'https://github.com/MatinxHT'
 
   [params.assets]
     favicon = 'favicon.svg'
-    favicon16x16 = 'favicon.svg'
-    favicon32x32 = 'favicon.svg'
-    apple_touch_icon = 'favicon.svg'
+    favicon16x16 = 'favicon-16x16.png'
+    favicon32x32 = 'favicon-32x32.png'
+    apple_touch_icon = 'apple-touch-icon.png'
     safari_pinned_tab = 'favicon.svg'
 
 [[menu.main]]
@@ -55,13 +87,17 @@ enableRobotsTXT = true
   url = '/posts/'
   weight = 2
 [[menu.main]]
+  name = 'Archives'
+  url = '/archives/'
+  weight = 3
+[[menu.main]]
   name = 'Topics & Tags'
   url = '/topics/'
-  weight = 3
+  weight = 4
 [[menu.main]]
   identifier = 'workbench'
   name = 'Workbench'
-  weight = 4
+  weight = 5
 [[menu.main]]
   name = 'ChromaSigma'
   url = 'https://chromasigma.martinphysics.club/?utm_source=martinhung'
@@ -89,9 +125,28 @@ enableRobotsTXT = true
   parent = 'workbench'
   weight = 4
 [[menu.main]]
+  identifier = 'search'
+  name = 'Search'
+  url = '/search/'
+  weight = 6
+[[menu.main]]
   name = 'RSS'
   url = '/index.xml'
-  weight = 5
+  weight = 7
+
+[related]
+  includeNewer = true
+  threshold = 40
+  toLower = true
+  [[related.indices]]
+    name = 'tags'
+    weight = 100
+  [[related.indices]]
+    name = 'categories'
+    weight = 60
+  [[related.indices]]
+    name = 'date'
+    weight = 10
 
 [markup.highlight]
   noClasses = false

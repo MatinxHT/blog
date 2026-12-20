@@ -1,14 +1,16 @@
 {
   "title": "Moving from pfSense to OPNsense: First Impressions",
   "date": "2026-10-02T00:00:00+08:00",
+  "lastmod": "2026-10-02T00:00:00+08:00",
   "draft": false,
   "type": "post",
   "slug": "moving-from-pfsense-to-opnsense",
+  "description": "Why I migrated my home router from pfSense CE to OPNsense, including live-mode installation tips, dual-LAN setup, and early performance impressions.",
   "tags": ["pfSense", "OPNsense", "Home Network"],
   "categories": ["Deployment and Operations"]
 }
 
-For years, pfSense CE 2.7.x was the main router for my private network. Recently, it became less reliable for me. An upgrade to 2.8 failed, so I decided to try a fresh installation from a CE image. Getting that image proved harder than I expected: I struggled to find a download path on the pfSense site and eventually used a browser script to get through the checkout flow(Becauser Idk why the drop down didn't show up). The `netgate-installer-v1.2-RELEASE-amd64.iso` image I downloaded then required a network connection during installation, and each attempt failed in my environment.
+For years, pfSense CE 2.7.x was the main router for my private network. Recently, it became less reliable for me. An upgrade to 2.8 failed, so I decided to try a fresh installation from a CE image. Getting that image proved harder than I expected: I struggled to find a download path on the pfSense site and eventually used a browser script to get through the checkout flow (because the dropdown wouldn't show up). The `netgate-installer-v1.2-RELEASE-amd64.iso` image I downloaded then required a network connection during installation, and each attempt failed in my environment.
 
 {{< image src="images/posts/moving-from-pfsense-to-opnsense/netgate-installer-page.png" alt="Netgate Installer product page encountered while looking for a pfSense CE image" >}}
 

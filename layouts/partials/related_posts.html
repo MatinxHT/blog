@@ -1,0 +1,29 @@
+{{- if in site.Params.mainSections .Type }}
+{{- $related := (where site.RegularPages "Type" "in" site.Params.mainSections).Related . | first 3 }}
+{{- with $related }}
+<section class="related-posts" aria-labelledby="related-posts-title">
+  <h2 id="related-posts-title">Related Posts</h2>
+  <div class="related-posts-grid">
+    {{- range . }}
+    <a class="related-post-card" href="{{ .RelPermalink }}">
+      <span class="related-post-title">{{ .Title }}</span>
+      {{- with .Description }}
+      <p class="related-post-desc">{{ . }}</p>
+      {{- end }}
+      <span class="related-post-meta">
+        {{- if not .Date.IsZero }}
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format (site.Params.DateFormat | default "2006-01-02") }}</time>
+        {{- end }}
+        {{- with (.GetTerms "categories" | first 1) }}
+        {{- range . }}
+        <span aria-hidden="true">·</span>
+        <span>{{ .LinkTitle }}</span>
+        {{- end }}
+        {{- end }}
+      </span>
+    </a>
+    {{- end }}
+  </div>
+</section>
+{{- end }}
+{{- end }}

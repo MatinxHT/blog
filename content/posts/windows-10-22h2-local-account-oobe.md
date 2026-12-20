@@ -1,6 +1,7 @@
 {
   "title": "Why Is It So Hard to Skip Microsoft Account Sign-In During Windows Setup?",
   "date": "2026-10-11T00:00:00+08:00",
+  "lastmod": "2026-10-11T00:00:00+08:00",
   "draft": false,
   "type": "post",
   "slug": "windows-10-22h2-local-account-oobe",

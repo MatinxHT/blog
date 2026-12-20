@@ -8,7 +8,8 @@
 {{- with or .Description .Summary site.Params.description | plainify | htmlUnescape }}
   <meta property="og:description" content="{{ trim . "\n\r\t " }}">
 {{- end }}
-{{- with or .Params.locale site.Language.Locale }}
+{{- $ogLocale := or .Params.locale .Params.lang (cond (and .IsPage (gt (len (findRE "\\p{Han}" .Title)) 0)) "zh-CN" site.Language.Locale) }}
+{{- with $ogLocale }}
   <meta property="og:locale" content="{{ replace . `-` `_` }}">
 {{- end }}
 {{- if .IsPage }}

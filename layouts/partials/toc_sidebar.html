@@ -1,0 +1,11 @@
+{{- $tocItems := partial "toc_items.html" . -}}
+{{- if $tocItems -}}
+<aside class="toc-sidebar-track" aria-label="{{ i18n "toc" | default "Table of Contents" }}">
+    <nav class="toc-sidebar">
+        <div class="toc-sidebar-title">{{- i18n "toc" | default "Table of Contents" }}</div>
+        <div class="toc-sidebar-list">
+            {{ $tocItems }}
+        </div>
+    </nav>
+</aside>
+{{- end -}}

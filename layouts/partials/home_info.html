@@ -16,6 +16,21 @@
             {{ $opts := dict "display" "block" }}
             {{ .Content | $.Page.RenderString $opts }}
         </div>
+        {{- with site.Params.socialIcons }}
+        <nav class="home-social-links" aria-label="Social links">
+            {{- range . }}
+            {{- $label := .title | default (.name | title) }}
+            <a class="home-social-link"
+               href="{{ trim .url " " | safeURL }}"
+               target="_blank"
+               rel="noopener noreferrer me"
+               title="{{ $label }}">
+                {{ partial "svg.html" . }}
+                <span>{{ $label }}</span>
+            </a>
+            {{- end }}
+        </nav>
+        {{- end }}
     </section>
 </article>
 {{- end -}}
