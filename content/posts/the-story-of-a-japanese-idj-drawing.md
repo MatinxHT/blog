@@ -2,7 +2,7 @@
   "title": "一张 .idj 日本图纸的遭遇",
   "date": "2026-07-28T15:42:09+08:00",
   "lastmod": "2026-12-25T22:09:00+08:00",
-  "draft": true,
+  "draft": false,
   "type": "post",
   "slug": "the-story-of-a-japanese-idj-drawing",
   "description": "日企留下来的 .idj 图纸，ClarisImpact 2.0 打不开。翻到 1998 年的日本杂志 MacPeople，随刊光盘里还真有 3.0 日文体验版。",
